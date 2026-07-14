@@ -6,10 +6,39 @@ import { ArrowLeft, ArrowUpRight, ExternalLink, Quote } from "lucide-react";
 import SplitText from "@/components/SplitText";
 import Magnetic from "@/components/Magnetic";
 
+// Per-case "flavor" – each case gets its own signature animation vibe
+const CASE_FLAVOR = {
+  "spatial-living": {
+    // Blue / AR – depth: entrances rise from below with slight scale
+    entrance: { initial: { opacity: 0, y: 40, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 } },
+    stagger: 0.06,
+    ease: [0.2, 0.7, 0.2, 1],
+  },
+  "rapido-ambulance": {
+    // Yellow / emergency – urgent slide-in from left with quick snap
+    entrance: { initial: { opacity: 0, x: -40 }, animate: { opacity: 1, x: 0 } },
+    stagger: 0.04,
+    ease: [0.65, 0, 0.35, 1],
+  },
+  savesmart: {
+    // Green / joyful savings – gentle bounce
+    entrance: { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 } },
+    stagger: 0.07,
+    ease: [0.34, 1.56, 0.64, 1],
+  },
+  "meetmind-ai": {
+    // Purple / AI – smooth blur-in with drift
+    entrance: { initial: { opacity: 0, y: 24, filter: "blur(8px)" }, animate: { opacity: 1, y: 0, filter: "blur(0px)" } },
+    stagger: 0.05,
+    ease: [0.16, 1, 0.3, 1],
+  },
+};
+
 export default function CaseStudy() {
   const { slug } = useParams();
   const c = CASE_STUDIES.find((x) => x.slug === slug);
   const nxt = c ? nextCase(slug) : null;
+  const flavor = CASE_FLAVOR[slug] || CASE_FLAVOR["spatial-living"];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,10 +47,33 @@ export default function CaseStudy() {
 
   if (!c) return <Navigate to="/" replace />;
 
+  // Derived tinted ink color (mixed with white for readable accent-ink)
+  const accent = c.system.accentHex;
+
+  // theme override: recolor the entire case study page with the case's brand accent.
+  // Also tune accent-ink for legibility (light hue → dark ink, dark hue → light ink).
+  const isLight = isColorLight(accent);
+  const themeStyle = {
+    "--accent": accent,
+    "--accent-ink": isLight ? "#0a0a0a" : "#ffffff",
+    "--accent-2": accent,
+  };
+
   return (
-    <main data-testid={`case-page-${c.slug}`} className="pt-20 relative">
+    <main
+      data-testid={`case-page-${c.slug}`}
+      className="pt-20 relative"
+      style={themeStyle}
+    >
+      {/* accent ambient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 rounded-full blur-[120px] opacity-30"
+        style={{ background: accent, width: 620, height: 620, mixBlendMode: "screen" }}
+      />
+
       {/* Back link */}
-      <div className="site-container pb-6">
+      <div className="site-container pb-6 relative">
         <Magnetic strength={0.2} as="span">
           <Link
             data-testid="case-back-link"
@@ -35,7 +87,7 @@ export default function CaseStudy() {
       </div>
 
       {/* Header meta */}
-      <section className="site-container pt-4">
+      <section className="site-container pt-4 relative">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -46,7 +98,10 @@ export default function CaseStudy() {
             <span className="text-[color:var(--ink)]">{c.category}</span>
             <span className="text-[color:var(--muted)]">/ {c.year}</span>
           </div>
-          <div className="col-span-6 md:col-span-3 label-mono">CASE STUDY</div>
+          <div className="col-span-6 md:col-span-3 label-mono flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ background: accent }} />
+            CASE STUDY
+          </div>
           <div className="col-span-12 md:col-span-6 md:text-right label-mono">
             CASE {c.number} / 04 · {c.role}
           </div>
@@ -63,14 +118,14 @@ export default function CaseStudy() {
                 letterSpacing: "-0.045em",
               }}
             >
-              <SplitText text={c.title} stagger={0.06} />
+              <SplitText text={c.title} stagger={flavor.stagger + 0.02} />
             </h1>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="mt-4 font-display italic text-[22px] md:text-[30px] text-[color:var(--muted)] max-w-[26ch]"
-              style={{ fontVariationSettings: '"wdth" 95' }}
+              className="mt-4 font-display italic text-[22px] md:text-[30px] max-w-[26ch]"
+              style={{ fontVariationSettings: '"wdth" 95', color: accent }}
             >
               {c.subtitle}
             </motion.p>
@@ -81,9 +136,9 @@ export default function CaseStudy() {
               {c.metrics.map((m, i) => (
                 <motion.div
                   key={m.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 + i * 0.08 }}
+                  initial={flavor.entrance.initial}
+                  animate={flavor.entrance.animate}
+                  transition={{ delay: 0.8 + i * flavor.stagger, ease: flavor.ease, duration: 0.7 }}
                 >
                   <div
                     className="font-display text-[36px] md:text-[48px] leading-none text-[color:var(--ink)]"
@@ -100,32 +155,36 @@ export default function CaseStudy() {
       </section>
 
       {/* Hero image with parallax */}
-      <CaseHeroImage src={c.hero} title={c.title} role={c.role} number={c.number} />
+      <CaseHeroImage src={c.hero} title={c.title} role={c.role} number={c.number} accent={accent} />
 
       {/* Overview */}
-      <Section num="01" label="OVERVIEW" title="The story">
+      <Section num="01" label="OVERVIEW" title="The story" flavor={flavor}>
         <div className="grid grid-cols-12 gap-8">
-          <Block label="OVERVIEW" text={c.intro} />
-          <Block label="PROBLEM" text={c.problem} />
-          <Block label="SOLUTION" text={c.solution} />
+          <Block label="OVERVIEW" text={c.intro} flavor={flavor} />
+          <Block label="PROBLEM" text={c.problem} flavor={flavor} />
+          <Block label="SOLUTION" text={c.solution} flavor={flavor} />
         </div>
       </Section>
 
       {/* Research */}
-      <Section num="02" label="RESEARCH" title="Understanding the user.">
+      <Section num="02" label="RESEARCH" title="Understanding the user." flavor={flavor}>
         <div className="grid grid-cols-12 gap-8">
           {c.research.map((r, i) => (
             <motion.div
               key={r.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={flavor.entrance.initial}
+              whileInView={flavor.entrance.animate}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="col-span-12 md:col-span-4 border-t border-[color:var(--line-strong)] pt-4"
+              transition={{ delay: i * flavor.stagger, ease: flavor.ease, duration: 0.8 }}
+              className="col-span-12 md:col-span-4 border-t pt-4"
+              style={{ borderColor: "var(--line-strong)" }}
             >
               <div
-                className="font-display text-[64px] md:text-[96px] leading-none text-[color:var(--ink)]"
-                style={{ fontVariationSettings: '"wdth" 75' }}
+                className="font-display text-[64px] md:text-[96px] leading-none"
+                style={{
+                  fontVariationSettings: '"wdth" 75',
+                  color: i === 0 ? accent : "var(--ink)",
+                }}
               >
                 {r.value}
               </div>
@@ -138,7 +197,7 @@ export default function CaseStudy() {
       </Section>
 
       {/* Persona */}
-      <Section num="03" label="PERSONA" title="Who I designed for.">
+      <Section num="03" label="PERSONA" title="Who I designed for." flavor={flavor}>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -149,17 +208,25 @@ export default function CaseStudy() {
           single user whose life this product must improve.
         </motion.p>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={flavor.entrance.initial}
+          whileInView={flavor.entrance.animate}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9 }}
-          className="grid grid-cols-12 gap-6 lg:gap-10 border border-[color:var(--line-strong)] rounded-[3px] p-6 md:p-10 bg-[color:var(--bg-elev)] relative overflow-hidden"
+          transition={{ duration: 0.9, ease: flavor.ease }}
+          className="grid grid-cols-12 gap-6 lg:gap-10 border rounded-[3px] p-6 md:p-10 bg-[color:var(--bg-elev)] relative overflow-hidden"
+          style={{ borderColor: "var(--line-strong)" }}
         >
-          <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[color:var(--accent)]/10 blur-3xl" />
+          <div
+            className="absolute -top-16 -right-16 w-40 h-40 rounded-full blur-3xl opacity-30"
+            style={{ background: accent }}
+          />
           <div className="col-span-12 md:col-span-4 flex flex-col gap-4 relative">
             <div
-              className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-[color:var(--accent)] text-[color:var(--accent-ink)] flex items-center justify-center font-display text-[52px]"
-              style={{ fontVariationSettings: '"wdth" 85' }}
+              className="w-24 h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center font-display text-[52px]"
+              style={{
+                fontVariationSettings: '"wdth" 85',
+                background: accent,
+                color: isLight ? "#0a0a0a" : "#ffffff",
+              }}
             >
               {c.persona.initial}
             </div>
@@ -173,7 +240,7 @@ export default function CaseStudy() {
               <div className="eyebrow mt-2">{c.persona.role}</div>
             </div>
             <div className="mt-2 flex items-start gap-2 font-display italic text-[18px] md:text-[20px] leading-[1.35] text-[color:var(--ink)]">
-              <Quote size={20} className="text-[color:var(--accent)] flex-shrink-0 mt-1" />
+              <Quote size={20} style={{ color: accent }} className="flex-shrink-0 mt-1" />
               &ldquo;{c.persona.quote}&rdquo;
             </div>
           </div>
@@ -198,8 +265,10 @@ export default function CaseStudy() {
               {c.persona.frustrations.map((f) => (
                 <li
                   key={f}
-                  className="text-[15px] leading-[1.5] text-[color:var(--ink-soft)] pl-4 relative before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--accent)]"
+                  className="text-[15px] leading-[1.5] text-[color:var(--ink-soft)] pl-4 relative before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full"
+                  style={{ "--dot": accent }}
                 >
+                  <style>{`li[style*='--dot']::before { background: ${accent} !important; }`}</style>
                   {f}
                 </li>
               ))}
@@ -209,7 +278,7 @@ export default function CaseStudy() {
       </Section>
 
       {/* Journey Map */}
-      <Section num="04" label="JOURNEY MAP" title="From spark to success.">
+      <Section num="04" label="JOURNEY MAP" title="From spark to success." flavor={flavor}>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -225,20 +294,27 @@ export default function CaseStudy() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.4, ease: [0.2, 0.7, 0.2, 1] }}
-            className="absolute left-0 right-0 top-1.5 h-px bg-[color:var(--line-strong)] hidden md:block origin-left"
+            className="absolute left-0 right-0 top-1.5 h-px hidden md:block origin-left"
+            style={{ background: accent, opacity: 0.5 }}
           />
           <div className="grid grid-cols-2 md:grid-cols-6 gap-6 md:gap-4">
             {c.journey.map((j, i) => (
               <motion.div
                 key={j.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={flavor.entrance.initial}
+                whileInView={flavor.entrance.animate}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * flavor.stagger, ease: flavor.ease }}
                 className="relative flex flex-col items-start gap-3"
               >
-                <div className="w-3 h-3 rounded-full bg-[color:var(--accent)] hidden md:block relative">
-                  <span className="absolute inset-0 rounded-full bg-[color:var(--accent)] animate-ping opacity-40" />
+                <div
+                  className="w-3 h-3 rounded-full hidden md:block relative"
+                  style={{ background: accent }}
+                >
+                  <span
+                    className="absolute inset-0 rounded-full animate-ping opacity-40"
+                    style={{ background: accent }}
+                  />
                 </div>
                 <div className="label-mono">
                   {j.step} · {j.phase}
@@ -256,19 +332,23 @@ export default function CaseStudy() {
       </Section>
 
       {/* Information Architecture */}
-      <Section num="05" label="INFORMATION ARCHITECTURE" title="How it&apos;s organised.">
+      <Section num="05" label="INFORMATION ARCHITECTURE" title="How it's organised." flavor={flavor}>
         <div className="grid grid-cols-12 gap-6">
           {c.ia.map((column, i) => (
             <motion.div
               key={column.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={flavor.entrance.initial}
+              whileInView={flavor.entrance.animate}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="col-span-6 md:col-span-3 border-t border-[color:var(--line-strong)] pt-4"
+              transition={{ delay: i * flavor.stagger, ease: flavor.ease }}
+              className="col-span-6 md:col-span-3 border-t pt-4"
+              style={{ borderColor: "var(--line-strong)" }}
             >
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="font-mono text-[10px] tracking-[0.22em] text-[color:var(--accent)]">
+                <span
+                  className="font-mono text-[10px] tracking-[0.22em]"
+                  style={{ color: accent }}
+                >
                   0{i + 1}
                 </span>
                 <span className="eyebrow-ink">{column.title}</span>
@@ -277,7 +357,9 @@ export default function CaseStudy() {
                 {column.items.map((it) => (
                   <li
                     key={it}
-                    className="text-[15px] text-[color:var(--ink-soft)] border-b border-[color:var(--line)] py-2 hover:text-[color:var(--accent)] transition-colors"
+                    className="text-[15px] text-[color:var(--ink-soft)] border-b border-[color:var(--line)] py-2 transition-colors hover:[color:var(--accent)]"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                   >
                     {it}
                   </li>
@@ -289,7 +371,7 @@ export default function CaseStudy() {
       </Section>
 
       {/* Wireframes */}
-      <Section num="06" label="WIREFRAMES" title="Skeletons before skin.">
+      <Section num="06" label="WIREFRAMES" title="Skeletons before skin." flavor={flavor}>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -303,14 +385,17 @@ export default function CaseStudy() {
           {c.wireframes.map((w, i) => (
             <motion.div
               key={w.code}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={flavor.entrance.initial}
+              whileInView={flavor.entrance.animate}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.08 }}
+              transition={{ delay: i * flavor.stagger, ease: flavor.ease }}
               className="col-span-12 md:col-span-6 lg:col-span-3 group"
             >
-              <div className="relative aspect-[3/4] bg-[color:var(--bg-elev)] rounded-[3px] overflow-hidden border border-[color:var(--line)] transition-transform duration-700 group-hover:-translate-y-1">
-                <WireframeArt seed={w.code} accent={c.system.accentHex} />
+              <div
+                className="relative aspect-[3/4] bg-[color:var(--bg-elev)] rounded-[3px] overflow-hidden border transition-transform duration-700 group-hover:-translate-y-1"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <WireframeArt seed={w.code} accent={accent} />
                 <div className="absolute top-2 left-2 font-mono text-[9px] tracking-[0.22em] uppercase text-[color:var(--muted)]">
                   {w.code}
                 </div>
@@ -332,7 +417,7 @@ export default function CaseStudy() {
       </Section>
 
       {/* Design System */}
-      <Section num="07" label="DESIGN SYSTEM" title="A system built for scale.">
+      <Section num="07" label="DESIGN SYSTEM" title="A system built for scale." flavor={flavor}>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -343,7 +428,7 @@ export default function CaseStudy() {
           consistent while allowing expressive moments where they matter.
         </motion.p>
         <div className="grid grid-cols-12 gap-6">
-          <SystemCard>
+          <SystemCard flavor={flavor}>
             <div className="eyebrow-ink">TYPE</div>
             <div
               className="mt-4 font-display text-[120px] leading-none text-[color:var(--ink)]"
@@ -356,22 +441,22 @@ export default function CaseStudy() {
             </div>
           </SystemCard>
 
-          <SystemCard>
+          <SystemCard flavor={flavor}>
             <div className="eyebrow-ink">ACCENT</div>
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.6, ease: flavor.ease }}
               className="mt-4 aspect-square rounded-[3px] w-full"
-              style={{ background: c.system.accentHex }}
+              style={{ background: accent }}
             />
             <div className="mt-4 font-mono text-[12px] text-[color:var(--ink)]">
-              {c.system.accentHex}
+              {accent}
             </div>
           </SystemCard>
 
-          <SystemCard>
+          <SystemCard flavor={flavor}>
             <div className="eyebrow-ink">COLOR PALETTE</div>
             <div className="mt-4 grid grid-cols-5 gap-2">
               {c.system.palette.map((hex, i) => (
@@ -380,7 +465,7 @@ export default function CaseStudy() {
                   initial={{ y: 12, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.06 }}
+                  transition={{ delay: i * 0.06, ease: flavor.ease }}
                   className="flex flex-col items-center gap-1"
                 >
                   <div
@@ -399,7 +484,8 @@ export default function CaseStudy() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="col-span-12 border-t border-[color:var(--line-strong)] pt-4"
+            className="col-span-12 border-t pt-4"
+            style={{ borderColor: "var(--line-strong)" }}
           >
             <div className="eyebrow-ink mb-4">COMPONENTS</div>
             <div className="flex flex-wrap gap-2">
@@ -414,20 +500,24 @@ export default function CaseStudy() {
       </Section>
 
       {/* Key Features */}
-      <Section num="08" label="KEY FEATURES" title="What makes it work.">
+      <Section num="08" label="KEY FEATURES" title="What makes it work." flavor={flavor}>
         <div className="grid grid-cols-12 gap-6">
           {c.features.map((f, i) => (
             <motion.div
               key={f}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={flavor.entrance.initial}
+              whileInView={flavor.entrance.animate}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: i * 0.05 }}
-              className="col-span-6 md:col-span-4 lg:col-span-3 border-t border-[color:var(--line-strong)] pt-4 group hover:bg-[color:var(--bg-elev)] px-2 -mx-2 transition-colors duration-500"
+              transition={{ delay: i * (flavor.stagger * 0.6), ease: flavor.ease }}
+              className="col-span-6 md:col-span-4 lg:col-span-3 border-t pt-4 group hover:bg-[color:var(--bg-elev)] px-2 -mx-2 transition-colors duration-500"
+              style={{ borderColor: "var(--line-strong)" }}
+              whileHover={{ y: -4 }}
             >
               <div
-                className="feature-no text-[color:var(--ink)] group-hover:text-[color:var(--accent)] transition-colors"
+                className="feature-no text-[color:var(--ink)] transition-colors"
                 style={{ fontVariationSettings: '"wdth" 80' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "")}
               >
                 {String(i + 1).padStart(2, "0")}
               </div>
@@ -443,14 +533,14 @@ export default function CaseStudy() {
       </Section>
 
       {/* Prototype */}
-      <Section num="09" label="FINAL UI · LIVE PROTOTYPE" title="Feel it, don&apos;t just read it.">
+      <Section num="09" label="FINAL UI · LIVE PROTOTYPE" title="Feel it, don't just read it." flavor={flavor}>
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={flavor.entrance.initial}
+          whileInView={flavor.entrance.animate}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9 }}
-          className="relative rounded-[3px] border border-[color:var(--line-strong)] overflow-hidden bg-[color:var(--bg-elev)]"
-          style={{ minHeight: 340 }}
+          transition={{ duration: 0.9, ease: flavor.ease }}
+          className="relative rounded-[3px] border overflow-hidden bg-[color:var(--bg-elev)]"
+          style={{ borderColor: "var(--line-strong)", minHeight: 340 }}
         >
           <div className="p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
@@ -477,25 +567,26 @@ export default function CaseStudy() {
               </Magnetic>
             </div>
           </div>
-          <PrototypePreview accent={c.system.accentHex} />
+          <PrototypePreview accent={accent} />
         </motion.div>
       </Section>
 
       {/* Learnings */}
-      <Section num="10" label="LEARNINGS" title="What I learned along the way.">
+      <Section num="10" label="LEARNINGS" title="What I learned along the way." flavor={flavor}>
         <div className="grid grid-cols-12 gap-6">
           {LEARNINGS.map((l, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={flavor.entrance.initial}
+              whileInView={flavor.entrance.animate}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: i * 0.08 }}
-              className="col-span-12 md:col-span-6 border-t border-[color:var(--line-strong)] pt-6 flex items-start gap-4"
+              transition={{ delay: i * flavor.stagger, ease: flavor.ease }}
+              className="col-span-12 md:col-span-6 border-t pt-6 flex items-start gap-4"
+              style={{ borderColor: "var(--line-strong)" }}
             >
               <span
-                className="font-display text-[40px] leading-none text-[color:var(--accent)]"
-                style={{ fontVariationSettings: '"wdth" 80' }}
+                className="font-display text-[40px] leading-none"
+                style={{ fontVariationSettings: '"wdth" 80', color: accent }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -514,20 +605,28 @@ export default function CaseStudy() {
       {nxt && (
         <section className="site-container pb-32 pt-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={flavor.entrance.initial}
+            whileInView={flavor.entrance.animate}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9 }}
+            transition={{ duration: 0.9, ease: flavor.ease }}
           >
             <Link
               to={`/case/${nxt.slug}`}
               data-testid="case-next"
               data-cursor-label="Next"
-              className="group block relative overflow-hidden rounded-[3px] border border-[color:var(--line-strong)] bg-[color:var(--bg-elev)]"
+              className="group block relative overflow-hidden rounded-[3px] border bg-[color:var(--bg-elev)]"
+              style={{ borderColor: "var(--line-strong)" }}
             >
+              <div
+                className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full blur-[100px] opacity-40 group-hover:opacity-60 transition-opacity duration-700"
+                style={{ background: nxt.system.accentHex }}
+              />
               <div className="relative grid grid-cols-12 gap-6 items-center p-8 md:p-14">
                 <div className="col-span-12 md:col-span-7">
-                  <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-[color:var(--accent)]">
+                  <div
+                    className="font-mono text-[11px] tracking-[0.22em] uppercase"
+                    style={{ color: nxt.system.accentHex }}
+                  >
                     NEXT PROJECT →
                   </div>
                   <h3
@@ -565,13 +664,27 @@ export default function CaseStudy() {
   );
 }
 
-function CaseHeroImage({ src, title, role, number }) {
+function isColorLight(hex) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  // perceived luminance
+  const l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return l > 0.6;
+}
+
+function CaseHeroImage({ src, title, role, number, accent }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.05, 1]);
   return (
-    <section ref={ref} className="site-container mt-14">
+    <section ref={ref} className="site-container mt-14 relative">
+      <div
+        className="absolute -inset-4 rounded-[6px] blur-2xl opacity-30 -z-10"
+        style={{ background: accent }}
+      />
       <div className="relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-[color:var(--bg-warm)] rounded-[3px]">
         <motion.img
           src={src}
@@ -593,16 +706,17 @@ function CaseHeroImage({ src, title, role, number }) {
   );
 }
 
-function Section({ num, label, title, children }) {
+function Section({ num, label, title, children, flavor }) {
   return (
     <section
       data-testid={`case-section-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
       className="site-container py-20 lg:py-28 relative"
     >
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={flavor.entrance.initial}
+        whileInView={flavor.entrance.animate}
         viewport={{ once: true }}
+        transition={{ ease: flavor.ease }}
         className="section-tag"
       >
         <span className="num">{num} ·</span>
@@ -612,20 +726,22 @@ function Section({ num, label, title, children }) {
         as="h2"
         text={title}
         className="headline mt-6 text-[clamp(36px,5.4vw,72px)] max-w-[18ch] block"
-        stagger={0.05}
+        stagger={flavor.stagger}
       />
       <div className="mt-10">{children}</div>
     </section>
   );
 }
 
-function Block({ label, text }) {
+function Block({ label, text, flavor }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={flavor.entrance.initial}
+      whileInView={flavor.entrance.animate}
       viewport={{ once: true }}
-      className="col-span-12 md:col-span-4 border-t border-[color:var(--line-strong)] pt-4"
+      transition={{ ease: flavor.ease }}
+      className="col-span-12 md:col-span-4 border-t pt-4"
+      style={{ borderColor: "var(--line-strong)" }}
     >
       <div className="eyebrow-ink">{label}</div>
       <p className="mt-4 text-[15px] leading-[1.65] text-[color:var(--ink-soft)]">
@@ -635,13 +751,15 @@ function Block({ label, text }) {
   );
 }
 
-function SystemCard({ children }) {
+function SystemCard({ children, flavor }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={flavor.entrance.initial}
+      whileInView={flavor.entrance.animate}
       viewport={{ once: true, amount: 0.2 }}
-      className="col-span-12 md:col-span-4 border border-[color:var(--line-strong)] rounded-[3px] p-6 bg-[color:var(--bg-elev)]"
+      transition={{ ease: flavor.ease }}
+      className="col-span-12 md:col-span-4 border rounded-[3px] p-6 bg-[color:var(--bg-elev)]"
+      style={{ borderColor: "var(--line-strong)" }}
     >
       {children}
     </motion.div>
@@ -683,7 +801,7 @@ function PrototypePreview({ accent }) {
       <div className="absolute inset-0 grid place-items-center">
         <div className="relative">
           <motion.div
-            animate={{ opacity: [0.35, 0.5, 0.35] }}
+            animate={{ opacity: [0.35, 0.55, 0.35] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             className="absolute -inset-12 rounded-full blur-3xl"
             style={{ background: accent }}

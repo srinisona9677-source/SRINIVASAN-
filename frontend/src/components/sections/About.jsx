@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { PROFILE, STATS, ACHIEVEMENTS, EDUCATION } from "@/data/portfolio";
+import { PROFILE, STATS, ACHIEVEMENTS } from "@/data/portfolio";
 import SectionHeader from "@/components/SectionHeader";
 import SplitText from "@/components/SplitText";
 
@@ -54,43 +54,11 @@ export default function About() {
         </div>
       </div>
 
-      {/* Education */}
+      {/* Achievements */}
       <div className="grid grid-cols-12 gap-6 mt-20">
         <div className="col-span-12 md:col-span-4">
           <div className="section-tag">
             <span className="num">(02)</span>
-            <span>Education</span>
-          </div>
-        </div>
-        <div className="col-span-12 md:col-span-8">
-          <div className="border-t border-[color:var(--line-strong)]">
-            {EDUCATION.map((e, i) => (
-              <motion.div
-                key={e.degree}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ delay: i * 0.08, duration: 0.7 }}
-                className="grid grid-cols-12 gap-4 py-6 border-b border-[color:var(--line)] group items-baseline hover:bg-[color:var(--bg-elev)] px-1 transition-colors"
-              >
-                <div className="col-span-12 md:col-span-3 label-mono">{e.period}</div>
-                <div className="col-span-12 md:col-span-9">
-                  <div className="font-display text-[22px] md:text-[28px] leading-tight text-[color:var(--ink)] transition-transform duration-500 group-hover:translate-x-1" style={{ fontVariationSettings: '"wdth" 85' }}>
-                    {e.degree}
-                  </div>
-                  <div className="mt-1 text-[13px] text-[color:var(--muted)]">{e.school}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Achievements */}
-      <div className="grid grid-cols-12 gap-6 mt-16">
-        <div className="col-span-12 md:col-span-4">
-          <div className="section-tag">
-            <span className="num">(03)</span>
             <span>Achievements</span>
           </div>
         </div>
