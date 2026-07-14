@@ -1,0 +1,6 @@
+/* App wrapper styles */
+.App {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+}
