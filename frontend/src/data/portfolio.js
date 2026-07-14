@@ -3,20 +3,20 @@ export const PROFILE = {
   lastName: "S.",
   fullName: "Srinivasan S.",
   role: "UI / UX Designer",
-  based: "Chennai, India",
+  based: "Bengaluru, India",
   craft: "Product · Interaction",
   state: "Available 2026",
   year: "2026",
-  location: "CHENNAI, IN",
+  location: "BENGALURU, IN",
   index: "001",
   tagline: "Designing experiences that feel effortless",
   intro:
-    "UI/UX Designer crafting thoughtful digital products that combine user research, visual design, and interaction to create seamless, human experiences.",
+    "Creative UI/UX Designer with a mechanical engineering foundation and a love for research-driven digital products. I turn complex workflows into intuitive, accessible, and visually engaging experiences using Figma, Framer and modern design systems.",
   aboutTitle: "Design is not just how it looks — it's how it works.",
   aboutBody: [
-    "I'm Srinivasan S — a UI/UX Designer and recent graduate eager to build meaningful digital experiences.",
-    "I enjoy solving real-world problems through user-centered design and creating interfaces that are clean, intuitive and visually appealing.",
-    "My work is grounded in research-driven thinking and shaped by a love for editorial detail — typography, rhythm and motion. Whether it's AR/VR, healthcare, or fintech, I aim to make complex systems feel effortlessly human.",
+    "I'm Srinivasan S — a UI/UX Designer with a background in Mechanical Engineering and an Executive Post Graduate Certification in UI/UX Design with Generative AI & Agentic AI from iHUB DivyaSampark, IIT Roorkee.",
+    "I enjoy understanding user needs, simplifying complex workflows and shipping products that feel both functional and delightful.",
+    "My work spans AR/VR, healthcare, fintech and AI SaaS — grounded in research and shaped by editorial detail: typography, rhythm and motion.",
   ],
   portrait:
     "https://customer-assets.emergentagent.com/job_designer-showcase-150/artifacts/fcqvgnk9_ChatGPT%20Image%20Jul%205%2C%202026%2C%2010_16_23%20AM.png",
@@ -25,8 +25,10 @@ export const PROFILE = {
   phoneRaw: "+919342784192",
   behance: "https://www.behance.net/srinivasan128",
   behanceHandle: "@srinivasan128",
+  linkedin: "https://linkedin.com/in/srinivasan-s-ux",
+  linkedinHandle: "@srinivasan-s-ux",
   resume:
-    "https://docs.google.com/document/d/1-Tw-QaNHI2nwfNLPlI4DxsRBiSYQjfpp/export?format=pdf",
+    "https://customer-assets.emergentagent.com/job_designer-portfolio-180/artifacts/rw1nm3qy_Srinivasan_S_UI%20UX%20%20Resume%20%281%29.pdf",
 };
 
 export const STATS = [
@@ -44,28 +46,55 @@ export const MARQUEE_WORDS = [
   "User Research",
   "Design Systems",
   "Visual Design",
+  "Micro-interactions",
+  "Accessibility",
 ];
 
 export const PROCESS = [
-  { step: "01", title: "Research", desc: "Interviews, surveys, competitive audits to understand real user pain." },
-  { step: "02", title: "Define", desc: "Synthesize insights into problem statements and design principles." },
-  { step: "03", title: "Ideate", desc: "Sketches, crazy 8s, and rapid concept exploration." },
-  { step: "04", title: "Wireframe", desc: "Low-fidelity structure, information hierarchy, and flow validation." },
-  { step: "05", title: "Prototype", desc: "Interactive Figma prototypes to feel the product before it exists." },
-  { step: "06", title: "Visual Design", desc: "Systems, typography, color, motion, and micro-interactions." },
-  { step: "07", title: "Testing", desc: "Moderated + Maze-based usability tests to validate decisions." },
-  { step: "08", title: "Iteration", desc: "Refine relentlessly based on feedback and analytics." },
-  { step: "09", title: "Final Product", desc: "A crafted, accessible, production-ready experience." },
+  { step: "01", title: "Empathize", desc: "Interviews, diary studies and shadowing to understand real user pain." },
+  { step: "02", title: "Define", desc: "Synthesise insights into sharp problem statements and design principles." },
+  { step: "03", title: "Ideate", desc: "Sketches, crazy 8s, and rapid concept exploration with the team." },
+  { step: "04", title: "Wireframe", desc: "Low-fidelity structure to stress-test hierarchy, flow and copy." },
+  { step: "05", title: "Prototype", desc: "Interactive Figma & Framer prototypes to feel the product before it exists." },
+  { step: "06", title: "Visual Design", desc: "Systems, type, color, motion and micro-interactions with intent." },
+  { step: "07", title: "Test", desc: "Moderated + Maze-based usability tests to validate decisions with data." },
+  { step: "08", title: "Iterate", desc: "Refine relentlessly based on qualitative and quantitative feedback." },
+  { step: "09", title: "Ship", desc: "A crafted, accessible, production-ready experience with a living design system." },
 ];
 
 export const TOOLKIT = [
-  { group: "Design", items: ["Figma", "FigJam", "Notion", "Whimsical", "Visily", "Spline"] },
-  { group: "Research", items: ["User Research", "Personas", "Journey Maps", "Information Architecture"] },
-  { group: "UX", items: ["Wireframing", "Prototyping", "Usability Testing", "Design Systems"] },
+  { group: "Design", items: ["Figma", "Framer", "FigJam", "Photoshop", "Illustrator", "Canva"] },
+  { group: "UX Research", items: ["User Research", "Personas", "Journey Maps", "Information Architecture", "User Flows"] },
+  { group: "UX Craft", items: ["Wireframing", "Prototyping", "Usability Testing", "Micro-interactions"] },
+  { group: "UI Craft", items: ["Design Systems", "Responsive Design", "Auto Layout", "Components & Variants", "Accessibility"] },
   { group: "Testing", items: ["Maze", "SurveyMonkey"] },
-  { group: "AI Tools", items: ["ChatGPT", "Gemini"] },
-  { group: "Development", items: ["GitHub"] },
-  { group: "Community", items: ["Behance", "Dribbble"] },
+  { group: "AI Tools", items: ["ChatGPT", "Gemini", "Generative AI", "Agentic AI"] },
+  { group: "Collaboration", items: ["GitHub", "Notion", "Slack"] },
+];
+
+export const EDUCATION = [
+  {
+    period: "Dec 2025 — Jul 2026",
+    degree: "Executive PG · UI/UX Design with Generative AI & Agentic AI",
+    school: "iHUB DivyaSampark, IIT Roorkee · via Intellipaat",
+  },
+  {
+    period: "2021 — 2024",
+    degree: "Bachelor of Engineering — Mechanical Engineering",
+    school: "Sona College of Technology, Salem",
+  },
+  {
+    period: "2018 — 2021",
+    degree: "Diploma — Mechanical Engineering",
+    school: "Muthayammal Polytechnic College, Namakkal",
+  },
+];
+
+export const ACHIEVEMENTS = [
+  "Designed four end-to-end UI/UX case studies mapping complex system designs.",
+  "Created responsive mobile interfaces focused on accessibility and visual hierarchy.",
+  "Applied user-centered design principles to solve real-world, industry-standard product challenges.",
+  "Built high-fidelity interactive prototypes with micro-interactions using Figma and Framer.",
 ];
 
 export const PRACTICE = [
@@ -114,10 +143,10 @@ export const CASE_STUDIES = [
     intro:
       "Spatial Living is an immersive interior design experience that combines Augmented Reality (AR) and Virtual Reality (VR) to help users redesign their living spaces before making furniture purchases.",
     problem:
-      "Users struggle to visualize furniture placement and room layouts before buying, leading to costly returns and post-purchase regret.",
+      "Users struggle to visualise furniture placement and room layouts before buying, leading to costly returns and post-purchase regret.",
     solution:
       "An AR + VR experience that scans rooms, rearranges furniture, replaces products, and previews redesigned spaces in real time.",
-    hero: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1600&q=80",
+    hero: "/case-images/spatial-living.jpg",
     metrics: [
       { value: "42%", label: "Faster decisions" },
       { value: "3.1×", label: "Higher confidence" },
@@ -142,7 +171,7 @@ export const CASE_STUDIES = [
       role: "Product Manager · First-time home owner",
       quote: "I know what I like — I just can't tell if it'll fit until it's already delivered.",
       goals: [
-        "Visualize furniture in the actual room",
+        "Visualise furniture in the actual room",
         "Compare styles side-by-side",
         "Buy with confidence",
       ],
@@ -198,7 +227,8 @@ export const CASE_STUDIES = [
       "Real-Time Experience",
     ],
     prototype: {
-      caseUrl: "https://www.figma.com/proto/emEFeI7yPrDYA3mEnknlCA/ar-vr?page-id=0%3A1&node-id=2-2&t=QEOGD6FGNhntZWuk-1",
+      caseUrl:
+        "https://www.figma.com/proto/emEFeI7yPrDYA3mEnknlCA/ar-vr?page-id=0%3A1&node-id=2-2&t=QEOGD6FGNhntZWuk-1",
       liveUrl:
         "https://www.figma.com/proto/ORXnpa7R3aqqjSvqrf6itl/AR-VR-App?node-id=1-247&viewport=64%2C279%2C0.11&t=5HDtw2cARfOXw1FG-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
     },
@@ -207,7 +237,7 @@ export const CASE_STUDIES = [
     slug: "rapido-ambulance",
     number: "02",
     year: "2025",
-    category: "MOBILE / CONCEPT",
+    category: "MOBILE / EMERGENCY",
     tags: ["Healthcare", "Emergency", "Mobile UX"],
     role: "UX RESEARCH + UI",
     title: "Rapido Ambulance Mode",
@@ -218,7 +248,7 @@ export const CASE_STUDIES = [
       "Booking an ambulance during emergencies is slow and stressful — every second matters.",
     solution:
       "One-tap ambulance booking with nearby hospitals, live tracking, ambulance selection, and emergency contact alerts.",
-    hero: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=1600&q=80",
+    hero: "/case-images/rapido-ambulance.jpg",
     metrics: [
       { value: "12s", label: "Avg. booking" },
       { value: "97%", label: "Task success" },
@@ -299,7 +329,7 @@ export const CASE_STUDIES = [
     ],
     prototype: {
       caseUrl:
-        "https://www.figma.com/proto/g7nt3vuQHjSFq9hxkQeVTB/rapidi?node-id=1-2&viewport=274%2C240%2C0.04&t=U0aLQebTSoLjlcN5-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+        "https://www.figma.com/make/Ia5mXPnmFaQzCDQGxFQ6fh/Design-App-with-Reference-Image?fullscreen=1&t=ibjQCjmN1g1VMeC1-1&code-node-id=0-9",
       liveUrl:
         "https://www.figma.com/make/Ia5mXPnmFaQzCDQGxFQ6fh/Design-App-with-Reference-Image?fullscreen=1&t=ibjQCjmN1g1VMeC1-1&code-node-id=0-9",
     },
@@ -319,7 +349,7 @@ export const CASE_STUDIES = [
       "People struggle to consistently save money toward financial goals due to lack of visibility, automation, and motivation.",
     solution:
       "A simple, motivating platform that automates saving, visualises progress, and rewards consistency.",
-    hero: "https://images.unsplash.com/photo-1635776063328-153b13e3c245?crop=entropy&cs=srgb&fm=jpg&q=85",
+    hero: "/case-images/savesmart.jpg",
     metrics: [
       { value: "68%", label: "Goal completion" },
       { value: "2.4×", label: "Retention" },
@@ -421,7 +451,7 @@ export const CASE_STUDIES = [
       "Important meeting information is often forgotten, lost, or scattered across notes and recordings.",
     solution:
       "AI-powered capture, summarisation, translation and search — so every meeting stays useful long after it ends.",
-    hero: "https://images.unsplash.com/photo-1610484826917-0f101a7c93ec?auto=format&fit=crop&w=1600&q=80",
+    hero: "/case-images/meetmind-ai.jpg",
     metrics: [
       { value: "8h", label: "Saved / week" },
       { value: "99%", label: "Caption accuracy" },

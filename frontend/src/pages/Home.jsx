@@ -16,8 +16,8 @@ export default function Home() {
   return (
     <main data-testid="home-page">
       <Hero />
-      <About />
       <Work />
+      <About />
       <Process />
       <Toolkit />
       <Practice />
