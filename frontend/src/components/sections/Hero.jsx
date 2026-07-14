@@ -100,12 +100,13 @@ export default function Hero() {
               letterSpacing: "-0.045em",
             }}
           >
-            <SplitText text={PROFILE.firstName} stagger={0.09} />
+            <SplitText text={PROFILE.firstName} stagger={0.09} mount />
             <br />
             <SplitText
               text={PROFILE.lastName}
               stagger={0.09}
               delay={0.35}
+              mount
               wordClassName="italic text-[color:var(--accent)]"
               className="italic text-[color:var(--accent)]"
             />
